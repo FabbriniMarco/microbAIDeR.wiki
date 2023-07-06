@@ -1,4 +1,3 @@
-Welcome to the microbAIDeR wiki!  
 For the purpose of this tutorial, we presume that this R-package and its dependancies have already been installed followind the [README.md](https://github.com/FabbriniMarco/microbAIDeR#readme) instructions.  
 
 You will find a set of example input files in the "example data" folder of this repository.  
@@ -44,7 +43,7 @@ str(alpha)
 #   $ faith_pd    : num  1.17 1.72 1.55 1.45 1.33 ...
 ```
 
-The first main function from this package is _compute_wilcoxon_and_plot_.  
+The first main function from this package is _compute_wilcoxon_and_plot()_.  
 This function requires as input a data table with samples on the columns and features on the rown (in this case the different alpha diversity metrics). Samples needs to be grouped in a certain way in order to conduct comparative analyses of each feature's distribution between the groups (two or more). For each feature, the scripts computes the pairwise Wilcoxon tests comparing the distribution of that feature between the groups, producing boxplots with ggplot. The compute _p-values_ are adjusted for multiple comparisons with the method of choice (False Discovery Rate by default) and a correct version of the _p-values_ and boxplots is returned as well.  
 Let's have a look at an example:
 
@@ -181,5 +180,68 @@ compute_wilcoxon_and_plot( data = genera,
 
 ***
 ### Conduct beta diversity analyses with PCoA plots
+In this section, the second main function of **microbAIDeR** will be used: _compute_beta_diversity()_
+This function requires as input the distance matrix of the beta diversity computed either by QIIME2 or by the user. The input can be provided directly pointing the _beta_diversity_ folder produced by the **qiime2_multipipeline** script (to be released soon, stay tuned!) with the _beta.folder.path_ argument or providing single distance matrix files with the _manual.beta.path_ argument.
+You can also adapt your output to the required format for the automated _beta.folder.path_ placing the beta diversity distance matrix exactly matching this hierarchy and file names:
 
+```diff
+|-- beta_diversity
+|   |-- braycurtis
+|   |   `-- distance-matrix.tsv
+|   |-- jaccard
+|   |   `-- distance-matrix.tsv
+|   |-- unweighted_unifrac
+|   |   `-- distance-matrix.tsv
+|   `-- weighted_unifrac
+|       `-- distance-matrix.tsv
+```
 
+The function can accept a beta diversity distance matrix with a higher number of samples than the ones to be considered in the analysis. For this purpose, the _sample.list_ argument requires a _character_ vector specyfing the sample names that will be used to subset and order each distance matrix provided. <br>
+The function computes a MDS with the **capscale** function from the [vegan](https://github.com/vegandevs/vegan) R package. Then a series of possible PCoA plots in SVG format are produced:
+| Argument | Product |
+| --- | --- |
+| by default | Basic plot only representing each sample as a dot |
+| spiders = TRUE | Basic plot with spiders plotted with the _ordispider_ function |
+| ellipses = TRUE | Basic plot with ellipses computed with the SE method (_kind = "se"_)plotted with the _ordiellipse_ function at the specified confidence interval |
+| ellipse.focus = TRUE | Basic plot with ellipses as above but with tinier points, to increase the focus on the ellipses (good for dataset with lots of samples) |
+| ellipse.fill = TRUE | Basic plot with ellipses with dense color fill |
+
+The differences in sample distribution between groups are tested with the [pairwise.adonis()](https://github.com/pmartinezarbizu/pairwiseAdonis) function, providing an excel file with both corrected and uncorrected _p-values_.
+In addition, the intra-group beta diversity variance is computed considering the lower.tree of the beta diversity matrix for each group. Differences in intra-group values are tested and plotted in boxplots using the _compute_wilcoxon_and_plot()_ function.
+<br>
+Let's have a look at an example code:
+```R
+compute_beta_diversity(beta.folder.path = "./beta_diversity/", 
+                       save.path = "./Results/Betadiv",
+                       group = env$Group,
+                       sample.list = rownames(env) , 
+                       ellipses = TRUE, ellipse.focus = TRUE, ellipse.fill = TRUE, ellipse.alpha = 40, 
+                       color.grouping = c("navajowhite", "salmon") )
+```
+The produced files are: <br>
+
+``` diff
+|-- Betadiv
+|   |-- beta_adonis.xlsx
+|   |-- beta_braycurtis.svg
+|   |-- beta_braycurtis_ellipse.svg
+|   |-- beta_braycurtis_ellipse_fill.svg
+|   |-- beta_braycurtis_ellipse_focus.svg
+|   |-- beta_fdr_intragroup_variance.pdf
+|   |-- beta_intragroup_variance.pdf
+|   |-- beta_jaccard.svg
+|   |-- beta_jaccard_ellipse.svg
+|   |-- beta_jaccard_ellipse_fill.svg
+|   |-- beta_jaccard_ellipse_focus.svg
+|   |-- beta_unweighted_unifrac.svg
+|   |-- beta_unweighted_unifrac_ellipse.svg
+|   |-- beta_unweighted_unifrac_ellipse_fill.svg
+|   |-- beta_unweighted_unifrac_ellipse_focus.svg
+|   |-- beta_weighted_unifrac.svg
+|   |-- beta_weighted_unifrac_ellipse.svg
+|   |-- beta_weighted_unifrac_ellipse_fill.svg
+|   |-- beta_weighted_unifrac_ellipse_focus.svg
+|   `-- beta_wilcoxon_variance.xlsx
+```
+<br>
+I encourage you to explore all the arguments that can be passed to this function consulting it's _help_ documentation and have a look at all the outputs. The produced plots are useful for a first explorationof the data, so that tailored paper-grade targeted plots can be produced for the desired metric.
