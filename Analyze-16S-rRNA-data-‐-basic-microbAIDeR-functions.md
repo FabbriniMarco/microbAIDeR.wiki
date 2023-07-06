@@ -256,7 +256,7 @@ I encourage you to explore all the arguments that can be passed to this function
 
 
 
-
+```R
 # Correlations ------------------------------------------------------------
 
 binary_outs <- correlation_custom( feature_data =as.data.frame(t(genera)) ,
@@ -323,3 +323,4 @@ graphics.off()
 
 
 ***
+```R
