@@ -245,3 +245,81 @@ The produced files are: <br>
 ```
 <br>
 I encourage you to explore all the arguments that can be passed to this function consulting it's _help_ documentation and have a look at all the outputs. The produced plots are useful for a first explorationof the data, so that tailored paper-grade targeted plots can be produced for the desired metric.
+
+
+
+
+
+***
+***
+***
+
+
+
+
+# Correlations ------------------------------------------------------------
+
+binary_outs <- correlation_custom( feature_data =as.data.frame(t(genera)) ,
+                                   parameter_data = env[,grep("^Param", colnames(env))], 
+                                   is.binary.parameter = TRUE )
+str(binary_outs)
+# List of 4
+# $ uncorr_correlation   :'data.frame':	53 obs. of  5 variables:
+      # ..$ Param.1: num [1:53] 0.0768 -0.1056 0.1569 -0.0118 0.1187 ...
+      # ..$ Param.2: num [1:53] 0.01221 -0.09879 0.00759 -0.11372 -0.09126 ...
+      # ..$ Param.3: num [1:53] -0.1059 0.21636 -0.11127 -0.00591 -0.08288 ...
+      # ..$ Param.4: num [1:53] 0.2297 -0.0916 -0.1954 -0.1364 0.2521 ...
+      # ..$ Param.5: num [1:53] 0.0383 0.2141 0.2317 0.3276 -0.069 ...
+# $ uncorr_pvalues       :'data.frame':	53 obs. of  5 variables:
+      # ..$ Param.1: num [1:53] 0.472 0.322 0.14 0.912 0.265 ...
+      # ..$ Param.2: num [1:53] 0.909 0.354 0.943 0.286 0.392 ...
+      # ..$ Param.3: num [1:53] 0.3205 0.0405 0.2964 0.9559 0.4374 ...
+      # ..$ Param.4: num [1:53] 0.0294 0.3904 0.065 0.1999 0.0165 ...
+      # ..$ Param.5: num [1:53] 0.71988 0.04274 0.02802 0.00162 0.518 ...
+# $ corrected_correlation:'data.frame':	15 obs. of  1 variable:
+      # ..$ Param.3: num [1:15] 0.339 0.276 0.267 0.276 0.282 ...
+# $ corrected_pvalues    :'data.frame':	15 obs. of  1 variable:
+      # ..$ Param.3: num [1:15] 0.037 0.037 0.0418 0.037 0.037 ...
+
+# We can plot the result with ggcorrplot, for example
+library(ggcorrplot)
+
+svg("Results/corrplot_binary_uncorr_example.svg", width = 9, height = 10)
+ggcorrplot( corr = binary_outs$uncorr_correlation , 
+            p.mat = as.matrix(binary_outs$uncorr_pvalues), 
+            insig="blank", method = "circle",
+            outline.color = "seashell3", lab = TRUE, lab_size = 2.1,
+            sig.level = 0.05, tl.cex = 9, 
+            colors = c("lightgoldenrod2", "#ffffff", "#5171a1") )
+graphics.off()
+
+
+svg("Results/corrplot_binary_fdr_example.svg", width = 9, height = 10)
+ggcorrplot( corr = binary_outs$corrected_correlation , 
+            p.mat = as.matrix(binary_outs$corrected_pvalues), 
+            insig="blank", method = "circle",
+            outline.color = "seashell3", lab = TRUE, lab_size = 2.1,
+            sig.level = 0.05, tl.cex = 9, 
+            colors = c("lightgoldenrod2", "#ffffff", "#5171a1") )
+graphics.off()
+
+
+cont <- read.delim("./continuous_variables.tsv", header=TRUE, row.names=1, sep='\t')
+
+cont_outs <- correlation_custom( feature_data = as.data.frame(t(genera)) ,
+                                 parameter_data = cont, 
+                                 corr.method = "spearman", p.adjust.method = "bonferroni" )
+
+svg("Results/corrplot_cont_bonferroni_example.svg", width = 4, height = 4)
+ggcorrplot( corr = cont_outs$corr_strong_correlation , 
+            p.mat = as.matrix(cont_outs$corr_strong_pvalues), 
+            insig="blank", method = "circle",
+            outline.color = "seashell3", lab = TRUE, lab_size = 2.1,
+            sig.level = 0.05, tl.cex = 9, 
+            colors = c("lightgoldenrod2", "#ffffff", "#3111d1") )
+graphics.off()
+
+
+
+
+***
