@@ -126,6 +126,8 @@ Which gives the following plots:
 <br>
 <br>
 
+### Plot compositional data
+
 This same function can be used to plot the distribution of the relative abundances of the taxa in the study groups.
 ```R
 genera <- read.delim("genera_example.tsv", header=T, row.names = 1, sep='\t')
@@ -176,5 +178,8 @@ compute_wilcoxon_and_plot( data = genera,
 <br>
 <br>
 
+
+***
+### Conduct beta diversity analyses with PCoA plots
 
 
