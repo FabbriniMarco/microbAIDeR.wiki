@@ -351,6 +351,22 @@ As you can see, the output of the function, regardless of the parameter data bei
    [1]  #Table of multiple comparison adjusted p-values filtered to retain only significant comparisons (corrected p < 0.05) and |coeff| > min.corr.threshold
 ```
 
+This is a visual example of the output plots from the code above: <br>
+<br>
+
+<img width="644" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/86662182-187e-4657-8351-1cd2b8287a2b">
+<img width="289" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/a28aee23-fcac-420d-b22f-be3bf25ea113">
+
+<br>
+<br>
+
+Thank you for following this tutorial!
+<br>
+For any query email the developer: m.fabbrini@unibo.it
+
+
+***
+
 <br>
 <br>
 Last edit: 07-07-2023 <br>
