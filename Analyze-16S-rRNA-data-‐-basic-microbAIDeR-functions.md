@@ -253,15 +253,20 @@ Another main function of this R-package is _correlation_custom()_. This function
 Both tables need to carry the sample names in the rownames so that ``` rownames(feature_data) == rownames(parameter_data) ```. <br>
 The function computes correlation coefficients and _p-values_ between all features and all parameters. The parameters can be either continuous values (for which Pearson, Kendall and Spearman correlations can be implemented) or binary values (for which a Point-Biserial correlation will be used).<br>
 The coefficient values and uncorrected _p-values_ are filtered according to a specified threshold (default = 0.05), then _p-values_ are corrected with the method passed to the _p.adjust.method_ argument (default is FDR) and only corrected significant correlations are retained. Lastly, correlations are filtered according to a minimum absolute value of the correlation coefficient (default = 0.3). <br>
-All the paired tables of coefficients and _p-values_ at the different steps (uncorrected significant, corrected significant, corrected and strong significant) are returned to the user as an output list.
+All the paired tables of coefficients and _p-values_ at the different steps (uncorrected significant, corrected significant, corrected and strong significant) are returned to the user as an output list. <br>
+<br>
+Let's first have a look at the script and explore the outputs hand-on:
 
 ```R
-# Correlations ------------------------------------------------------------
+# Test a BINARY parameter against our continuous feature data
+# The env data.frame contains several binary parameters thaat we can use for the purpose of this function
 
 binary_outs <- correlation_custom( feature_data =as.data.frame(t(genera)) ,
                                    parameter_data = env[,grep("^Param", colnames(env))], 
                                    is.binary.parameter = TRUE )
 str(binary_outs)
+```
+```diff
 # List of 4
 # $ uncorr_correlation   :'data.frame':	53 obs. of  5 variables:
       # ..$ Param.1: num [1:53] 0.0768 -0.1056 0.1569 -0.0118 0.1187 ...
@@ -279,8 +284,10 @@ str(binary_outs)
       # ..$ Param.3: num [1:15] 0.339 0.276 0.267 0.276 0.282 ...
 # $ corrected_pvalues    :'data.frame':	15 obs. of  1 variable:
       # ..$ Param.3: num [1:15] 0.037 0.037 0.0418 0.037 0.037 ...
-
+```
+```R
 # We can plot the result with ggcorrplot, for example
+#install.packages("ggcorrplot")
 library(ggcorrplot)
 
 svg("Results/corrplot_binary_uncorr_example.svg", width = 9, height = 10)
@@ -302,7 +309,7 @@ ggcorrplot( corr = binary_outs$corrected_correlation ,
             colors = c("lightgoldenrod2", "#ffffff", "#5171a1") )
 graphics.off()
 
-
+# Test CONTINUOUS parameters against our continuous feature data
 cont <- read.delim("./continuous_variables.tsv", header=TRUE, row.names=1, sep='\t')
 
 cont_outs <- correlation_custom( feature_data = as.data.frame(t(genera)) ,
@@ -317,9 +324,27 @@ ggcorrplot( corr = cont_outs$corr_strong_correlation ,
             sig.level = 0.05, tl.cex = 9, 
             colors = c("lightgoldenrod2", "#ffffff", "#3111d1") )
 graphics.off()
+```
 
+<br>
+As you can see, the output of the function, regardless of the parameter data being continuous or binary, is a list. The list contains up to 3 coupled tables of coefficients and _p-values_. If you see less items within your list it means that probably no correlation passed the filtering step. <br>
 
+```diff
+> cor_out
+ $ uncorr_correlation
+   [1]  #Table of correlation coefficient filtered to retain only comparisons with significant (p < 0.05) uncorrected p-values
 
+ $ uncorr_pvalues
+   [1]  #Table of uncorrected p-values filtered to retain only significant comparisons (p < 0.05)
 
-***
-```R
+ $ corrected_correlation
+   [1]  #Table of correlation coefficient filtered to retain only comparisons with significant (p < 0.05) corrected p-values
+
+ $ corrected_pvalues
+   [1]  #Table of multiple comparison adjusted p-values filtered to retain only significant comparisons (corrected p < 0.05)
+
+ $ corr_strong_correlation
+   [1]  #Table of correlation coefficient filtered to retain only significant comparisons (corrected p < 0.05) and |coeff| > min.corr.threshold
+
+ $ corr_strong_pvalues
+   [1]  #Table of multiple comparison adjusted p-values filtered to retain only significant comparisons (corrected p < 0.05) and |coeff| > min.corr.threshold
