@@ -22,6 +22,7 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _se.median_ | Compute the standard error of the median |
 | _flattenCorrMatrix_ | Transforms a squared correlation matrix with a squared _p-values_ matrix in a single **data.frame** object |
 | _correlation_custom_ | Make correlation easier for continuous-vs-continuous distribution and continuous-vs-binary ones |
+| scaling.manual | Scale a vector of data to fit an interval of values |
 
 <br>
 
@@ -596,3 +597,22 @@ For an example of the use of this function please refer to the 16S rRNA tutorial
 
 <br>
 <br>
+
+## 19. _scaling.manual()_
+
+<br>
+```R
+distrib = runif(20, min = 3, max = 6)
+distrib
+```
+```diff
+# [1] 5.846163 5.350342 4.624601 4.048783 3.281904 4.335436 3.680077 4.025879 3.828067 5.104560 3.540106 4.475808 3.441325 4.030834 5.735098
+# [16] 4.463539 3.435960 4.212136 5.746419 4.392540
+```
+```R
+scaling.manual(distrib, range.min = 2, range.max = 33)
+```
+```diff
+# [1] 33.000000 27.005882 18.232217 11.271001  2.000000 14.736424  6.813624 10.994116  8.602706 24.034570  5.121469 16.433417  3.927282
+# [14] 11.054007 31.657307 16.285090  3.862423 13.245823 31.794160 15.426768
+```
