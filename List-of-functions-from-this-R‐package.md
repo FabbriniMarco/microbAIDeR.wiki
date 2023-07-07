@@ -6,10 +6,10 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _tokenize_ | Convert a factor into an indexed positional vector based on the vector's level |
 | _one_hot_encode_ | Convert a factor in a one-hot-encoded **data.frame** object |
 | _amp_up_models_ | Control multi-threading for several ML functions (e.g. _caret_ package) |
-| _tidify_ | x |
-| _sigFunc_ | x |
-| _addSheet_ | x |
-| _process_pairwise_wilcoxon_ | x |
+| _tidify_ | Quickly convert a tabular **data.frame** object in tidy **data.frame** |
+| _sigFunc_ | Convert a **numeric** P-value into symbolic pinpoint |
+| _addSheet_ | Add an excel sheet to a previously created excel workbook - with [openxlsx ](https://github.com/ycphs/openxlsx)|
+| _process_pairwise_wilcoxon_ | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
 | _compute_wilcoxon_and_plot_ | x |
 | _compute_beta_diversity_ | x |
 | _firstup_ | x |
@@ -118,3 +118,188 @@ model_rf <- caret::train(outcome ~ ., data = training_set,
                   verboseIter = TRUE) 
 ```
 
+<br> <br>
+
+## 4. _tidify()_
+
+<br>
+This is probably the most useful side-function of this R-package for the ggplotters!  
+<br>  
+<br>
+
+```R
+a = data.frame( A=c(1,3,4,5), B=c(2,3,4,6), C=c(2,3,5,7))
+rownames(a) = c("Line1", "Line2", "Line3", "Line4")
+print(a)
+```
+```diff
+#       A B C
+# Line1 1 2 2
+# Line2 3 3 3
+# Line3 4 4 5
+# Line4 5 6 7
+```
+
+```R
+tidify(a, as.numeric = TRUE)
+```
+
+```diff
+#    rowname colname value
+# 1    Line1       A     1
+# 2    Line2       A     3
+# 3    Line3       A     4
+# 4    Line4       A     5
+# 5    Line1       B     2
+# 6    Line2       B     3
+# 7    Line3       B     4
+# 8    Line4       B     6
+# 9    Line1       C     2
+# 10   Line2       C     3
+# 11   Line3       C     5
+# 12   Line4       C     7
+```
+
+<br>
+<br>
+
+## 5. _sigFunc()_
+
+<br>
+
+```R
+sigFunc(0.3)
+```
+```diff
+# [1] NA
+```
+```R
+sigFunc(0.1)
+```
+```diff
+# [1] "°"
+```
+```R
+sigFunc(0.06)
+```
+```diff
+# [1] "°"
+```
+```R
+sigFunc(0.05)
+```
+```diff
+# [1] "*"
+```
+```R
+sigFunc(0.03)
+```
+```diff
+# [1] "*"
+```
+```R
+sigFunc(0.01)
+```
+```diff
+# [1] "**"
+```
+```R
+sigFunc(0.007)
+```
+```diff
+# [1] "**"
+```
+```R
+sigFunc(0.001)
+```
+```diff
+# [1] "***"
+```
+```R
+sigFunc(0.0005)
+```
+```diff
+# [1] "***"
+```
+```R
+sigFunc(0.0001)
+```
+```diff
+# [1] "****"
+```
+```R
+sigFunc(2.3e-14)
+```
+```diff
+# [1] "****"
+```
+```R
+#Apply the conversion to a numeric vector of P-values
+p_list = c(0.3, 0.1, 0.06, 0.05, 0.03, 0.01, 0.005, 0.001, 0.0001, 1.3e-10)
+sapply(p_list, sigFunc)
+```
+```diff
+# [1] NA     "°"     "°"    "*"    "*"    "**"    "**"   "***"   "****"  "****"
+```
+
+<br>
+<br>
+
+## 6. _process_pairwise_wilcoxon()_
+
+<br>
+
+```R
+a = pairwise.wilcox.test( as.numeric(table[1,]), group, method="bonferroni")
+class(a)
+```
+```diff
+# [1] "pairwise.htest"
+```
+
+```R
+print(a)
+```
+```diff
+#   Pairwise comparisons using Wilcoxon rank sum test with continuity correction
+
+# data:  as.numeric(table[1, ]) and group
+
+#          Uninfected Mild    Moderate Severe
+# Mild     0.6230     -       -        -
+# Moderate 1.1e-08    < 2e-16 -        -
+# Severe   1.0e-08    < 2e-16 0.6230   -
+# Dead     0.0032     5.6e-07 0.2111   0.1266
+
+#P value adjustment method: bonferroni
+```
+```R
+# Use the function only to retrieve significant comparisons.
+process_pairwise_wilcoxon(a, onlysig = TRUE)
+```
+```diff
+#               Comparison Wilcox.pvalue
+# 1 Moderate vs Uninfected  1.121082e-08
+# 2       Moderate vs Mild  4.277167e-22
+# 3   Severe vs Uninfected  1.030190e-08
+# 4         Severe vs Mild  1.105551e-21
+# 5     Dead vs Uninfected  3.168674e-03
+# 6           Dead vs Mild  5.629542e-07
+```
+```R
+# Keep also non-significant comparisons
+process_pairwise_wilcoxon(a, onlysig = FALSE)
+```
+```diff
+#                Comparison Wilcox.pvalue
+# 1      Mild vs Uninfected  6.229920e-01
+# 2  Moderate vs Uninfected  1.121082e-08
+# 3        Moderate vs Mild  4.277167e-22
+# 4    Severe vs Uninfected  1.030190e-08
+# 5          Severe vs Mild  1.105551e-21
+# 6      Severe vs Moderate  6.229920e-01
+# 7      Dead vs Uninfected  3.168674e-03
+# 8            Dead vs Mild  5.629542e-07
+# 9        Dead vs Moderate  2.110720e-01
+# 10         Dead vs Severe  1.266130e-01
+```
