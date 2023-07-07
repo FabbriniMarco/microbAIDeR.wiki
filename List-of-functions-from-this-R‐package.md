@@ -11,10 +11,10 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _addSheet_ | Add an excel sheet to a previously created excel workbook - with [openxlsx ](https://github.com/ycphs/openxlsx)|
 | _process_pairwise_wilcoxon_ | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
 | _compute_wilcoxon_and_plot_ | Quickly generate boxplots with tested pairwise Wilcoxon test significance between groups starting from a data.frame object |
-| _compute_beta_diversity_ | x |
-| _firstup_ | x |
-| _normalize_ | x |
-| _inc_ | x |
+| _compute_beta_diversity_ | Quickly compute MDS analyses starting from beta diversity matrices output of the QIIME2 pipeline |
+| _firstup_ | Set the first letter of a string to MAIUSC |
+| _normalize_ | Normalize a vector of value setting the highest to 1 and the other proportionally |
+| _inc_ | Increment a variable by a chosen amount |
 | _align_legend_ | x |
 | _is.nan.data.frame_ | x |
 | _distr.stats_ | x |
@@ -310,8 +310,96 @@ process_pairwise_wilcoxon(a, onlysig = FALSE)
 ## 7. _compute_wilcoxon_and_plot()_
 
 <br>
-For an example of the use of this function please refere to the 16S rRNA tutorial in the wiki.
+For an example of the use of this function please refere to the 16S rRNA tutorial.
 
 <br>
 <br>
 
+## 8. _compute_beta_diversity()_
+
+<br>
+For an example of the use of this function please refere to the 16S rRNA tutorial.
+
+<br>
+<br>
+
+## 9. _firstup()_
+
+<br>
+
+```R
+firstup("my text")
+```
+
+```diff
+# [1] "My text"
+```
+
+```R
+some_more_text = c("this", "is", "some", "more", "text")
+sapply( some_more_text, firstup )
+```
+
+```diff
+#   this     is   some   more   text
+# "This"   "Is" "Some" "More" "Text"
+```
+
+<br>
+<br>
+
+
+## 10. _normalize()_
+
+<br>
+
+```R
+a <- runif(10, min = 0.2, max = 123)
+print(a)
+```
+
+```diff
+# [1] 60.333382 57.381081 38.889767  3.020177  3.543527 17.908551 48.452833 76.978163 84.090733 31.044141
+```
+
+```R
+normalize(a)
+```
+
+```diff
+# [1] 0.706954631 0.670538195 0.442449048 0.000000000 0.006455485 0.183647123 0.560408835 0.912266908 1.000000000 0.345673756
+```
+
+<br>
+<br>
+
+## 11. _inc()_
+
+<br>
+
+```R
+a = 1
+for ( cycles in 1:10){ inc(a, increment = 1) }
+# This is equivalent to: for ( cycles in 1:10){ a = a + 1 }
+print(a)
+```
+```diff
+# [1] 11
+```
+```R
+inc(a)
+print(a)
+```
+```diff
+[1] 12
+```
+```R
+inc(a, increment = 0.3)
+print(a)
+```
+```diff
+# [1] 12.3
+```
+
+<br>
+<br>
