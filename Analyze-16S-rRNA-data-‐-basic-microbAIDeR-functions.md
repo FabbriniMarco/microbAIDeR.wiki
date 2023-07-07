@@ -246,6 +246,13 @@ The produced files are: <br>
 <br>
 I encourage you to explore all the arguments that can be passed to this function consulting it's _help_ documentation and have a look at all the outputs. The produced plots are useful for a first explorationof the data, so that tailored paper-grade targeted plots can be produced for the desired metric.
 
+<br>
+Here, an example of the plots produced above for the Weighted UniFrac distance metric:<br>
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/7c5cfd88-1f7f-404b-b6e2-a0dfa4e2c100)
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/393aa268-ff8f-40a7-ac5c-860508ae26be)
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/10fc0ab0-3085-4f92-b86d-e2ae5f2a6d8e)
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/68fbe4cc-0916-4b54-bab4-7a1deb47eddc)
+
 
 ### Correlation made easy
 
