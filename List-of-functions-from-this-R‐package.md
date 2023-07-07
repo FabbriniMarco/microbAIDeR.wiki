@@ -15,7 +15,7 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _firstup_ | Set the first letter of a string to MAIUSC |
 | _normalize_ | Normalize a vector of value setting the highest to 1 and the other proportionally |
 | _inc_ | Increment a variable by a chosen amount |
-| _align_legend_ | x |
+| _align_legend_ | Center legend title to legend items in a ggplot2 plot |
 | _is.nan.data.frame_ | x |
 | _distr.stats_ | x |
 | _sem_ | x |
@@ -403,3 +403,33 @@ print(a)
 
 <br>
 <br>
+
+## 12. _align_legend()_
+
+<br>
+
+```R
+data("mtcars")
+a <- microbAIDeR::tidify(mtcars[,1:2])
+
+b <- ggplot(data=a, aes(x=rowname, y=colname, fill=value))+
+    geom_tile()+
+    scale_fill_distiller(palette = "OrRd", direction = 1)+
+    labs(x="", y="", fill="This is really\na long title for \na legend!")
+
+cowplot::ggdraw(b)
+```
+
+<img width="451" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/22e9827f-b890-4292-b937-aafe9a26f5c3">
+
+```R
+ggdraw( align_legend(b) )
+```
+<img width="347" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/21721f4f-1922-4c33-92e2-f078b92cb5cd">
+<br>
+Note that the legend title is now centered respect to the legend key and key labels.
+
+
+<br>
+<br>
+
