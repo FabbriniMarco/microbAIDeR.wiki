@@ -327,9 +327,10 @@ graphics.off()
 ```
 
 <br>
-As you can see, the output of the function, regardless of the parameter data being continuous or binary, is a list. The list contains up to 3 coupled tables of coefficients and _p-values_. If you see less items within your list it means that probably no correlation passed the filtering step. <br>
+As you can see, the output of the function, regardless of the parameter data being continuous or binary, is a list. The list contains up to 3 coupled tables of coefficients and _p-values_. If you see less items within your list it means that probably no correlation passed the filtering step. 
+<br>
 
-```diff
+```
 > cor_out
  $ uncorr_correlation
    [1]  #Table of correlation coefficient filtered to retain only comparisons with significant (p < 0.05) uncorrected p-values
@@ -348,3 +349,9 @@ As you can see, the output of the function, regardless of the parameter data bei
 
  $ corr_strong_pvalues
    [1]  #Table of multiple comparison adjusted p-values filtered to retain only significant comparisons (corrected p < 0.05) and |coeff| > min.corr.threshold
+```
+
+<br>
+<br>
+Last edit: 07-07-2023 <br>
+Tested on: microbAIDeR v0.1.1
