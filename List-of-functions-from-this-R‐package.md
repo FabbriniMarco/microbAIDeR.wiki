@@ -10,7 +10,7 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _sigFunc_ | Convert a **numeric** P-value into symbolic pinpoint |
 | _addSheet_ | Add an excel sheet to a previously created excel workbook - with [openxlsx ](https://github.com/ycphs/openxlsx)|
 | _process_pairwise_wilcoxon_ | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
-| _compute_wilcoxon_and_plot_ | x |
+| _compute_wilcoxon_and_plot_ | Quickly generate boxplots with tested pairwise Wilcoxon test significance between groups starting from a data.frame object |
 | _compute_beta_diversity_ | x |
 | _firstup_ | x |
 | _normalize_ | x |
@@ -303,3 +303,15 @@ process_pairwise_wilcoxon(a, onlysig = FALSE)
 # 9        Dead vs Moderate  2.110720e-01
 # 10         Dead vs Severe  1.266130e-01
 ```
+
+<br>
+<br>
+
+## 7. _compute_wilcoxon_and_plot()_
+
+<br>
+For an example of the use of this function please refere to the [16S rRNA tutorial in the WiKi](https://github.com/FabbriniMarco/microbAIDeR/wiki/Analyze-16S-rRNA-data-%E2%80%90-basic-microbAIDeR-functions).
+
+<br>
+<br>
+
