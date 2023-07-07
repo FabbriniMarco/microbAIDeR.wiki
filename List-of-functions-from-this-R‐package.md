@@ -17,9 +17,9 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _inc_ | Increment a variable by a chosen amount |
 | _align_legend_ | Center legend title to legend items in a ggplot2 plot |
 | _is.nan.data.frame_ | Extend the is.nan() function to data.frame objects |
-| _distr.stats_ | x |
-| _sem_ | x |
-| _se.avg_ | x |
+| _distr.stats_ | Quickly have a look at the distribution of your data |
+| _sem_ | Compute standard error of the mean |
+| _se.median_ | Compute the standard error of the median |
 | _flattenCorrMatrix_ | x |
 | _correlation_custom_ | x |
 
@@ -91,7 +91,8 @@ one_hot_encode(b)
 # 15   0   1     0
 ```
 
-<br> <br>
+<br>
+<br>
 
 ## 2. _amp_up_models()_
 
@@ -118,7 +119,8 @@ model_rf <- caret::train(outcome ~ ., data = training_set,
                   verboseIter = TRUE) 
 ```
 
-<br> <br>
+<br>
+<br>
 
 ## 4. _tidify()_
 
@@ -483,3 +485,60 @@ print(mydf)
 
 <br>
 <br>
+
+## 14. _distr.stats()_
+
+<br>
+
+```R
+distrib = runif(300, min = 0, max = 1)
+distr.stats(distrib)
+```
+```diff
+# $mean
+#  [1] 0.5071967
+
+# $SD
+#  [1] 0.2792346
+
+# $SEM
+#  [1] 0.01612162
+
+# $median
+#  [1] 0.5045009
+
+# $iqr
+#  [1] 0.4405633
+
+# $SEMed
+#  [1] 0.03187885
+```
+
+<br>
+<br>
+
+## 15. _sem()_
+
+<br>
+Compute the standard error of the mean (average!)
+
+```R
+distrib = runif(200, min = 3, max = 6)
+sem(distrib)
+```
+```diff
+[1] 0.06085993
+```
+
+## 16. _se.median()_
+
+<br>
+Compute the standard error of the median
+
+```R
+distrib = runif(200, min = 3, max = 6)
+se.median(distrib)
+```
+```diff
+# [1] 0.1346104
+```
