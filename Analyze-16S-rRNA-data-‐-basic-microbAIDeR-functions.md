@@ -247,14 +247,13 @@ The produced files are: <br>
 I encourage you to explore all the arguments that can be passed to this function consulting it's _help_ documentation and have a look at all the outputs. The produced plots are useful for a first explorationof the data, so that tailored paper-grade targeted plots can be produced for the desired metric.
 
 
+### Correlation made easy
 
-
-
-***
-***
-***
-
-
+Another main function of this R-package is _correlation_custom()_. This function accepts two tables as input, one with feature data (microbiota relative abundances) and one with parameter data (metadata such as biochemical or environmental measures) to be correlated. <br>
+Both tables need to carry the sample names in the rownames so that ``` rownames(feature_data) == rownames(parameter_data) ```. <br>
+The function computes correlation coefficients and _p-values_ between all features and all parameters. The parameters can be either continuous values (for which Pearson, Kendall and Spearman correlations can be implemented) or binary values (for which a Point-Biserial correlation will be used).<br>
+The coefficient values and uncorrected _p-values_ are filtered according to a specified threshold (default = 0.05), then _p-values_ are corrected with the method passed to the _p.adjust.method_ argument (default is FDR) and only corrected significant correlations are retained. Lastly, correlations are filtered according to a minimum absolute value of the correlation coefficient (default = 0.3). <br>
+All the paired tables of coefficients and _p-values_ at the different steps (uncorrected significant, corrected significant, corrected and strong significant) are returned to the user as an output list.
 
 ```R
 # Correlations ------------------------------------------------------------
