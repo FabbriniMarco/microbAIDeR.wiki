@@ -310,7 +310,7 @@ process_pairwise_wilcoxon(a, onlysig = FALSE)
 ## 7. _compute_wilcoxon_and_plot()_
 
 <br>
-For an example of the use of this function please refere to the [16S rRNA tutorial in the WiKi](https://github.com/FabbriniMarco/microbAIDeR/wiki/Analyze-16S-rRNA-data-%E2%80%90-basic-microbAIDeR-functions).
+For an example of the use of this function please refere to the 16S rRNA tutorial in the wiki.
 
 <br>
 <br>
