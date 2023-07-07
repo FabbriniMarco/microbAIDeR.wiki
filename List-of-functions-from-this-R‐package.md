@@ -16,7 +16,7 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _normalize_ | Normalize a vector of value setting the highest to 1 and the other proportionally |
 | _inc_ | Increment a variable by a chosen amount |
 | _align_legend_ | Center legend title to legend items in a ggplot2 plot |
-| _is.nan.data.frame_ | x |
+| _is.nan.data.frame_ | Extend the is.nan() function to data.frame objects |
 | _distr.stats_ | x |
 | _sem_ | x |
 | _se.avg_ | x |
@@ -433,3 +433,53 @@ Note that the legend title is now centered respect to the legend key and key lab
 <br>
 <br>
 
+## 13. _is.nan.data.frame()_
+
+<br>
+
+```R
+a = c(2, 6, 4, NaN, 2, 1, 0)
+b = c(1, 7, 3, 56, NaN , 1, 2)
+mydf = data.frame(a, b)
+print(mydf)
+```
+```diff
+#     a   b
+# 1   2   1
+# 2   6   7
+# 3   4   3
+# 4 NaN  56
+# 5   2 NaN
+# 6   1   1
+# 7   0   2
+
+```R
+is.nan.data.frame(mydf)
+```
+```diff
+#          a     b
+# [1,] FALSE FALSE
+# [2,] FALSE FALSE
+# [3,] FALSE FALSE
+# [4,]  TRUE FALSE
+# [5,] FALSE  TRUE
+# [6,] FALSE FALSE
+# [7,] FALSE FALSE
+```
+```R
+mydf[is.nan.data.frame(mydf)] = "HERE_IT_IS"
+print(mydf)
+```
+```diff
+#            a          b
+# 1          2          1
+# 2          6          7
+# 3          4          3
+# 4 HERE_IT_IS         56
+# 5          2 HERE_IT_IS
+# 6          1          1
+# 7          0          2
+```
+
+<br>
+<br>
