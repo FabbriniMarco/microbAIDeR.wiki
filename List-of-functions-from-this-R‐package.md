@@ -529,6 +529,9 @@ sem(distrib)
 ```diff
 [1] 0.06085993
 ```
+<br>
+<br>
+
 
 ## 16. _se.median()_
 
