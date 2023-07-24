@@ -378,5 +378,5 @@ For any query email the developer: m.fabbrini@unibo.it
 
 <br>
 <br>
-Last edit: 07-07-2023 <br>
-Tested on: microbAIDeR v0.1.1
+Last edit: 24-07-2023 <br>
+Tested on: microbAIDeR v0.1.2
