@@ -1,6 +1,6 @@
-For the purpose of this tutorial, we presume that this R-package and its dependancies have already been installed followind the [README.md](https://github.com/FabbriniMarco/microbAIDeR#readme) instructions.  
+For the purpose of this tutorial, we assume that this R-package and its dependencies have already been installed following the instructions in the [README.md](https://github.com/FabbriniMarco/microbAIDeR#readme) file.  
 
-You will find a set of example input files in the "example data" folder of this repository.  
+You will find a set of example input files in the "example-data" folder of this repository. 
 
 ###  Have a look at the dataset
 ```R
@@ -24,13 +24,13 @@ str(env)
 #    $ Param.5   : int  0 0 0 0 0 0 0 0 1 0 ...
 ```
 
-This example dataset includes 90 samples, equally divided between two groups: "Group 1" and "Group 2"
+This example dataset includes 90 samples, equally divided between two groups: Group 1 and Group 2.
 
 
 ### Alpha diversity
 
-We can now load the alpha diversity data, output of a QIIME2's run.  
-The table consists of computed values of diversity for the 90 samples with the Shannon, Observed ASVs and Faith's PD metrics.  
+We can now load the alpha diversity data, output of a QIIME2 run.
+The table consists of computed values of diversity for the 90 samples with the Shannon, Observed ASVs, and Faith's PD metrics.
 
 ```R
 alpha <- read.delim("alpha.tsv", header=T, sep='\t', row.names = 1)
@@ -43,9 +43,9 @@ str(alpha)
 #   $ faith_pd    : num  1.17 1.72 1.55 1.45 1.33 ...
 ```
 
-The first main function from this package is _compute_wilcoxon_and_plot()_.  
-This function requires as input a data table with samples on the columns and features on the rown (in this case the different alpha diversity metrics). Samples needs to be grouped in a certain way in order to conduct comparative analyses of each feature's distribution between the groups (two or more). For each feature, the scripts computes the pairwise Wilcoxon tests comparing the distribution of that feature between the groups, producing boxplots with ggplot. The compute _p-values_ are adjusted for multiple comparisons with the method of choice (False Discovery Rate by default) and a correct version of the _p-values_ and boxplots is returned as well.  
-Let's have a look at an example:
+The primary function in this package is _compute_wilcoxon_and_plot()_.  
+This function requires a data table with samples in columns and features in rows (in this case, different alpha diversity metrics). Samples must be grouped in a factor to conduct comparative analyses of each feature's distribution between groups (two or more). For each feature, the script computes pairwise Wilcoxon tests comparing the distribution among groups, generating boxplots using ggplot. The computed p-values are adjusted for multiple comparisons using the method of choice (False Discovery Rate by default), and a corrected version of the p-values and boxplots is returned. 
+Let's examine an example:
 
 ```R
 # Create a result folder where to store all the output of the tutorial
@@ -63,15 +63,15 @@ compute_wilcoxon_and_plot( data = as.data.frame( t(alpha) ),
 The required argument for this function are:  
 | Parameter | Meaning |
 | --- | --- |
-|**data** | the numeric _data.frame_ with the alpha diversity values, metrics on the rows, samples in the columns.
-| **group** | the _factor_ with the grouping for the samples in alpha.
-| **taxlevel** | this is a prefix for the name of the output files. Feel free to choose the one best representing the data you are passing to the function.
-| **save.path** |the path where to save the outputs. If the folder does not exist, it will be created.
-| **color.grouping** | The colors for each group in the boxplots. You need to provide ass many colors as the number of levels in the grouping factor. Colors will be assigned to the group in the same order in which they appear on the factor's levels.  
+|**data** | The numeric data frame containing the alpha diversity values, with metrics on the rows and samples in the columns.
+| **group** | The _factor_ indicating the grouping for the samples in alpha.
+| **taxlevel** | This serves as a prefix for the name of the output files. Choose a name that best represents the data passed to the function.
+| **save.path** | The directory path where the outputs will be saved. If the folder does not exist, it will be created.
+| **color.grouping** | The colors assigned to each group in the boxplots. Provide as many colors as there are levels in the grouping factor. The colors will be assigned to the groups in the same order as they appear in the factor's levels.  
   
 <br>
 <br>
-The command above will produce the output folder with two PDF files and an Excel file, as such:
+The command above will generate an output folder containing two PDF files and an Excel file, as follows:
 
 ``` diff
 |-- alpha_diversity
@@ -80,7 +80,7 @@ The command above will produce the output folder with two PDF files and an Excel
 |   `-- alpha_wilcoxon_pairwise.xlsx
 ```
 
-The PDF files contain the boxplots, plotted by default in a 4x4 fashion in each PDF page, one with uncorrected pvalues significance, and one corrected with FDR. The _p-values_ conversion into symbols is operated by the _sicFunc()_ function from this package, as such:
+The PDF files contain the boxplots, plotted by default in a 4x4 layout on each page. One PDF displays the significance with uncorrected p-values, while the other presents the corrected p-values using False Discovery Rate (FDR). The conversion of p-values into symbols is performed by the _sicFunction()_ function from this package, as follows:
 
 | Symbol | Values |
 | --- | --- |
@@ -88,16 +88,16 @@ The PDF files contain the boxplots, plotted by default in a 4x4 fashion in each 
 | *** | p < 0.001 |
 | ** | p < 0.01 |
 | * | p < 0.05 |
-| ° | p < 0.01 |
+| ° | p < 0.1 |
 
 Example of the output plots: <br>
 <img width="763" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/1b01b6cc-7766-45ab-a5d4-e055f6c4138f">
 
 <br>
-The excel file "alpha_wilcoxon_pairwise.xlsx" contains a first sheet reporting the parameter passed to the function, and two additional sheet reporting the pairwise comparisons between groups according to Wilcoxon tests, for both multiple comparisons corrected and uncorrected values.
+The Excel file "alpha_wilcoxon_pairwise.xlsx" comprises a primary sheet detailing the parameters passed to the function, along with four additional sheets delineating pairwise comparisons between groups based on Wilcoxon tests, including both uncorrected and corrected p-values. In the *_clean Excel sheets, blank cells are utilized to denote non-significant p-values, facilitating the readability of tables encompassing numerous comparisons and features.
 <br>
 
-Additional parameters can be passed to the function, thus I suggest to consult the _help_ to uncover it's full potential. Just to make an additional example, considered that the function exploits ggplot2, the plot margins, text size and custom additional params can be adjusted passing arguments to the function. For example:
+Additional parameters can be passed to the function, so I recommend consulting the _help_ documentation to explore its full potential. For instance, since the function utilizes ggplot2, you can adjust plot margins, text size, and other custom parameters by passing arguments to the function. For example:
 
 ```R
 compute_wilcoxon_and_plot( data = alpha, 
@@ -117,7 +117,7 @@ compute_wilcoxon_and_plot( data = alpha,
                                                      panel.grid.minor = element_line(colour = "grey95", linewidth = 0.08))
 )
 ```
-Which gives the following plots:
+Which returns the following plots:
 
 <img width="520" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/342e7335-c9dd-4c7e-be75-46700ff8b8f8">
 
@@ -127,7 +127,8 @@ Which gives the following plots:
 
 ### Plot compositional data
 
-This same function can be used to plot the distribution of the relative abundances of the taxa in the study groups.
+This same function can be used to plot the distribution of the relative abundances of the taxa among the study groups. For example, let's imagine to have a clean filtered OTU table at the genus level:
+
 ```R
 genera <- read.delim("genera_example.tsv", header=T, row.names = 1, sep='\t')
 all( colnames(genera) == rownames(env) )
@@ -138,7 +139,7 @@ compute_wilcoxon_and_plot( data = genera,
                            taxlevel = "L6", save.path = "./Results/Compositional",
                            color.grouping = c("navajowhite", "salmon"), plot.not.sig = TRUE )
 ```
-This will create a new folder inside the _Results_ folder:
+This will create a new folder inside the _Results_ folder, as such:
 
 ```diff
 |-- Compositional
@@ -153,7 +154,7 @@ This will create a new folder inside the _Results_ folder:
 |   |-- alpha_custom_wilcoxon_pairwise.xlsx
 |   `-- alpha_wilcoxon_pairwise.xlsx
 ```
-Note that the plots inside the PDF file are ordered according to significance. In this case a plot is produced for all the genera even if no significant comparison were detected because the ```plot.not.sig = TRUE``` argument was specified. Again a more fancy representation can be achieved tuning the input parameter to the function:
+Note that the plots within the PDF file are arranged based on significance. In this scenario, a plot is generated for all genera even if no significant comparisons were detected due to the ```plot.not.sig = TRUE``` argument being specified. Furthermore, a more sophisticated representation can be achieved by fine-tuning the input parameters of the function:
 
 ```R
 compute_wilcoxon_and_plot( data = genera, 
@@ -180,9 +181,9 @@ compute_wilcoxon_and_plot( data = genera,
 
 ***
 ### Conduct beta diversity analyses with PCoA plots
-In this section, the second main function of **microbAIDeR** will be used: _compute_beta_diversity()_
-This function requires as input the distance matrix of the beta diversity computed either by QIIME2 or by the user. The input can be provided directly pointing the _beta_diversity_ folder produced by the **qiime2_multipipeline** script (to be released soon, stay tuned!) with the _beta.folder.path_ argument or providing single distance matrix files with the _manual.beta.path_ argument.
-You can also adapt your output to the required format for the automated _beta.folder.path_ placing the beta diversity distance matrix exactly matching this hierarchy and file names:
+In this section, we will utilize the second main function of **microbAIDeR**: _compute_beta_diversity()_
+This function requires as input the distance matrix of beta diversity, which can be computed either by QIIME2 or by the user. The input can be provided directly by specifying the path to the _beta_diversity_ folder produced by the **qiime2_multipipeline** script (to be released soon - stay tuned!) with the _beta.folder.path_ argument or providing single distance matrix files with the _manual.beta.path_ argument.
+Alternatively, you can adapt your output to match the required format for the automated _beta.folder.path_ by organizing the beta diversity distance matrix exactly according to the specified hierarchy and file names, as such:
 
 ```diff
 |-- beta_diversity
@@ -207,7 +208,7 @@ The function computes a MDS with the **capscale** function from the [vegan](http
 | ellipse.fill = TRUE | Basic plot with ellipses with dense color fill |
 
 The differences in sample distribution between groups are tested with the [pairwise.adonis()](https://github.com/pmartinezarbizu/pairwiseAdonis) function, providing an excel file with both corrected and uncorrected _p-values_.
-In addition, the intra-group beta diversity variance is computed considering the lower.tree of the beta diversity matrix for each group. Differences in intra-group values are tested and plotted in boxplots using the _compute_wilcoxon_and_plot()_ function.
+In addition, the intra-group beta diversity variance is computed considering the lower.tree of the beta diversity matrix for each group. Differences in intra-group values are tested and Range, IQR and variance are plotted in a PDF file.
 <br>
 Let's have a look at an example code:
 ```R
@@ -223,28 +224,27 @@ The produced files are: <br>
 ``` diff
 |-- Betadiv
 |   |-- beta_adonis.xlsx
-|   |-- beta_braycurtis.svg
-|   |-- beta_braycurtis_ellipse.svg
-|   |-- beta_braycurtis_ellipse_fill.svg
-|   |-- beta_braycurtis_ellipse_focus.svg
-|   |-- beta_fdr_intragroup_variance.pdf
-|   |-- beta_intragroup_variance.pdf
-|   |-- beta_jaccard.svg
-|   |-- beta_jaccard_ellipse.svg
-|   |-- beta_jaccard_ellipse_fill.svg
-|   |-- beta_jaccard_ellipse_focus.svg
-|   |-- beta_unweighted_unifrac.svg
-|   |-- beta_unweighted_unifrac_ellipse.svg
-|   |-- beta_unweighted_unifrac_ellipse_fill.svg
-|   |-- beta_unweighted_unifrac_ellipse_focus.svg
-|   |-- beta_weighted_unifrac.svg
-|   |-- beta_weighted_unifrac_ellipse.svg
-|   |-- beta_weighted_unifrac_ellipse_fill.svg
-|   |-- beta_weighted_unifrac_ellipse_focus.svg
-|   `-- beta_wilcoxon_variance.xlsx
+|   |-- beta_variance.xlsx
+|   |-- braycurtis.svg
+|   |-- braycurtis_ellipse.svg
+|   |-- braycurtis_ellipse_fill.svg
+|   |-- braycurtis_ellipse_focus.svg
+|   |-- intragroup_variance.pdf
+|   |-- jaccard.svg
+|   |-- jaccard_ellipse.svg
+|   |-- jaccard_ellipse_fill.svg
+|   |-- jaccard_ellipse_focus.svg
+|   |-- unweighted_unifrac.svg
+|   |-- unweighted_unifrac_ellipse.svg
+|   |-- unweighted_unifrac_ellipse_fill.svg
+|   |-- unweighted_unifrac_ellipse_focus.svg
+|   |-- weighted_unifrac.svg
+|   |-- weighted_unifrac_ellipse.svg
+|   |-- weighted_unifrac_ellipse_fill.svg
+|   `-- weighted_unifrac_ellipse_focus.svg
 ```
 <br>
-I encourage you to explore all the arguments that can be passed to this function consulting it's _help_ documentation and have a look at all the outputs. The produced plots are useful for a first explorationof the data, so that tailored paper-grade targeted plots can be produced for the desired metric.
+I encourage you to explore all the arguments that can be passed to this function by consulting its _help_ documentation and examining all the outputs. The produced plots are useful for an initial exploration of the data, enabling the creation of tailored, publication-grade plots for the desired metric.
 
 <br>
 Here, an example of the plots produced above for the Weighted UniFrac distance metric:<br>
@@ -256,10 +256,11 @@ Here, an example of the plots produced above for the Weighted UniFrac distance m
 <img width="289" alt="image" src="https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/68fbe4cc-0916-4b54-bab4-7a1deb47eddc">
 
 
+
 ### Correlation made easy
 
 Another main function of this R-package is _correlation_custom()_. This function accepts two tables as input, one with feature data (microbiota relative abundances) and one with parameter data (metadata such as biochemical or environmental measures) to be correlated. <br>
-Both tables need to carry the sample names in the rownames so that ``` rownames(feature_data) == rownames(parameter_data) ```. <br>
+Both tables need to carry the sample names in the rownames so that  ``` rownames(feature_data) == rownames(parameter_data) ```. <br>
 The function computes correlation coefficients and _p-values_ between all features and all parameters. The parameters can be either continuous values (for which Pearson, Kendall and Spearman correlations can be implemented) or binary values (for which a Point-Biserial correlation will be used).<br>
 The coefficient values and uncorrected _p-values_ are filtered according to a specified threshold (default = 0.05), then _p-values_ are corrected with the method passed to the _p.adjust.method_ argument (default is FDR) and only corrected significant correlations are retained. Lastly, correlations are filtered according to a minimum absolute value of the correlation coefficient (default = 0.3). <br>
 All the paired tables of coefficients and _p-values_ at the different steps (uncorrected significant, corrected significant, corrected and strong significant) are returned to the user as an output list. <br>
@@ -378,5 +379,5 @@ For any query email the developer: m.fabbrini@unibo.it
 
 <br>
 <br>
-Last edit: 24-07-2023 <br>
-Tested on: microbAIDeR v0.1.2
+Last edit: 11-04-2024 <br>
+Tested on: microbAIDeR v0.2.0
