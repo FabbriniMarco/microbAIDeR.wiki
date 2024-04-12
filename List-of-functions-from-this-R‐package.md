@@ -3,14 +3,15 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | Function | Description |
 | --- | --- |
 | _microbAIDeR_install_dependancies_ | Install the dependancies required by microbAIDeR R-package |
+| _check_and_load_package_ | Utilized by the microbAIDeR function to confirm the presence of the package at each function startup |
 | _tokenize_ | Convert a factor into an indexed positional vector based on the vector's level |
 | _one_hot_encode_ | Convert a factor in a one-hot-encoded **data.frame** object |
 | _amp_up_models_ | Control multi-threading for several ML functions (e.g. _caret_ package) |
 | _tidify_ | Quickly convert a tabular **data.frame** object in tidy **data.frame** |
-| _sigFunc_ | Convert a **numeric** P-value into symbolic pinpoint |
+| _sigFunction_ | Convert a **numeric** P-value into symbolic pinpoint |
 | _addSheet_ | Add an excel sheet to a previously created excel workbook - with [openxlsx ](https://github.com/ycphs/openxlsx)|
 | _process_pairwise_wilcoxon_ | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
-| _compute_wilcoxon_and_plot_ | Quickly generate boxplots with tested pairwise Wilcoxon test significance between groups starting from a data.frame object |
+| _compute_wilcoxon_and_plot_ | Quickly perform pairwise Wilcoxon test between groups starting from a data.frame object and produce boxplots |
 | _compute_beta_diversity_ | Quickly compute MDS analyses starting from beta diversity matrices output of the QIIME2 pipeline |
 | _firstup_ | Set the first letter of a string to MAIUSC |
 | _normalize_ | Normalize a vector of value setting the highest to 1 and the other proportionally |
@@ -22,7 +23,8 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _se.median_ | Compute the standard error of the median |
 | _flattenCorrMatrix_ | Transforms a squared correlation matrix with a squared _p-values_ matrix in a single **data.frame** object |
 | _correlation_custom_ | Make correlation easier for continuous-vs-continuous distribution and continuous-vs-binary ones |
-| scaling.manual | Scale a vector of data to fit an interval of values |
+| _scaling.manual_ | Scale a vector of data to fit an interval of values |
+| _compute_volcano_plots | For a two-group study, an alternative to _compute_wilcoxon_and_plot()_ that conducts the same Wilcoxon testing but with a more concise plotting approach (a single volcano plot instead of individual boxplots for each feature) |
 
 <br>
 
@@ -166,72 +168,72 @@ tidify(a, as.numeric = TRUE)
 <br>
 <br>
 
-## 5. _sigFunc()_
+## 5. _sigFunction()_
 
 <br>
 
 ```R
-sigFunc(0.3)
+sigFunction(0.3)
 ```
 ```diff
 # [1] NA
 ```
 ```R
-sigFunc(0.1)
+sigFunction(0.1)
 ```
 ```diff
 # [1] "°"
 ```
 ```R
-sigFunc(0.06)
+sigFunction(0.06)
 ```
 ```diff
 # [1] "°"
 ```
 ```R
-sigFunc(0.05)
+sigFunction(0.05)
 ```
 ```diff
 # [1] "*"
 ```
 ```R
-sigFunc(0.03)
+sigFunction(0.03)
 ```
 ```diff
 # [1] "*"
 ```
 ```R
-sigFunc(0.01)
+sigFunction(0.01)
 ```
 ```diff
 # [1] "**"
 ```
 ```R
-sigFunc(0.007)
+sigFunction(0.007)
 ```
 ```diff
 # [1] "**"
 ```
 ```R
-sigFunc(0.001)
+sigFunction(0.001)
 ```
 ```diff
 # [1] "***"
 ```
 ```R
-sigFunc(0.0005)
+sigFunction(0.0005)
 ```
 ```diff
 # [1] "***"
 ```
 ```R
-sigFunc(0.0001)
+sigFunction(0.0001)
 ```
 ```diff
 # [1] "****"
 ```
 ```R
-sigFunc(2.3e-14)
+sigFunction(2.3e-14)
 ```
 ```diff
 # [1] "****"
@@ -239,7 +241,7 @@ sigFunc(2.3e-14)
 ```R
 #Apply the conversion to a numeric vector of P-values
 p_list = c(0.3, 0.1, 0.06, 0.05, 0.03, 0.01, 0.005, 0.001, 0.0001, 1.3e-10)
-sapply(p_list, sigFunc)
+sapply(p_list, sigFunction)
 ```
 ```diff
 # [1] NA     "°"     "°"    "*"    "*"    "**"    "**"   "***"   "****"  "****"
@@ -620,6 +622,14 @@ scaling.manual(distrib, range.min = 2, range.max = 33)
 # [1] 33.000000 27.005882 18.232217 11.271001  2.000000 14.736424  6.813624 10.994116  8.602706 24.034570  5.121469 16.433417  3.927282
 # [14] 11.054007 31.657307 16.285090  3.862423 13.245823 31.794160 15.426768
 ```
+
+<br>
+<br>
+
+## 20. _compute_volcano_plots()_
+
+<br>
+For an example of the use of this function please refer to the 16S rRNA tutorial.
 
 <br>
 <br>
