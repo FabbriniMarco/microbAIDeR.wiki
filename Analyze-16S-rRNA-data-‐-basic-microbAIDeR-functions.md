@@ -265,6 +265,17 @@ Here an example of the outputs from the uncorrected P-values PDF file:<br>
 ![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/a23f6d27-b15c-45ea-963c-878440b2f51c)
 
 <br>
+With a multiple-group analysis, the tabular output of the p-values becomes more and more handy compared to the tidy output table of microbAIDeR version <0.2.0. The uncorrected and fdr sheets report all the pairwise comparison p-values, as well as Mean and Standard Error of the Mean (SEM) values in each group: <br>
+
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/3463976f-0c19-4ede-b481-c1d0ed40e108)
+
+
+For a prompt identification of significant comparisons, the _uncorrected\_clean_ and _fdr_clean_ sheets carry blank cells in correspondence of non-significant p-values. Here a partial screenshot of the _uncorrected\_clean_ :<br>
+
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/71db0179-b3d6-499c-bd1a-2695bb3a3111)
+
+
+<br><br>
 If no comparison list is supplied to the function (or if set to NULL), multiple comparisons are performed among all possible pairwise combinations of the group factor.
 
 ```R
