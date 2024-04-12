@@ -22,9 +22,10 @@ str(env)
 #    $ Param.3   : int  0 0 0 0 0 1 0 0 1 0 ...
 #    $ Param.4   : int  0 0 0 0 1 0 0 0 0 0 ...
 #    $ Param.5   : int  0 0 0 0 0 0 0 0 1 0 ...
+#    $ MultiGroup: chr  "Alpha" "Alpha" "Alpha" "Alpha" ...
 ```
 
-This example dataset includes 90 samples, equally divided between two groups: Group 1 and Group 2.
+This example dataset includes 90 samples. We first focus on the Group variable, that equally divides the samples in two groups: Group 1 and Group 2.
 
 
 ### Alpha diversity
@@ -200,6 +201,91 @@ Here the graphical output of the function above:
 ![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/4b0a11f3-4b50-4a1d-9c81-dc53812ff01b)
 
 <br>
+
+<br>
+
+###  Multiple group testing 
+
+Now let's consider the MultiGroup column of our env file to group our samples into four groups: Alpha, Beta, Gamma, and Delta. While we can still use the _compute_wilcoxon_and_plot()_ function, the volcano plot may not be suitable (except for two-group comparisons only). Since microbAIDeR 0.2.0, it's possible to specify a list of pairwise levels to select the comparisons to be tested with Wilcoxon tests. Prior to this version, all pairwise comparisons were conducted using the _pairwise.wilcox.test()_ function, potentially resulting in the plotting of unwanted comparisons and over-correction of p-values. Let's explore how to specify only selected comparisons for the function. Suppose we only want to make these comparisons (for some reason):
+
+| Group | Group |
+| --- | --- |
+| Alpha | Beta |
+| Alpha | Gamma |
+| Alpha | Delta |
+| Beta | Gamma |
+| Beta | Delta |
+
+```R
+# Set the grouping factor
+env$MultiGroup <- factor(env$MultiGroup, levels=c("Alpha", "Beta", "Gamma", "Delta"))
+
+# Define a list of the pairwise comparisons
+comp_list <- list(
+   c("Alpha", "Beta"),
+   c("Alpha", "Gamma"),
+   c("Alpha", "Delta"),
+   c("Beta", "Gamma"),
+   c("Beta", "Delta")
+)
+print(comp_list)
+```
+
+```diff
+#[[1]]
+#[1] "Alpha" "Beta" 
+
+#[[2]]
+#[1] "Alpha" "Gamma"
+
+#[[3]]
+#[1] "Alpha" "Delta"
+
+#[[4]]
+#[1] "Beta"  "Gamma"
+
+#[[5]]
+#[1] "Beta"  "Delta"
+
+```
+```R
+compute_wilcoxon_and_plot( data = genera,
+                           group = env$MultiGroup,
+                           p.adjust.method = "fdr",
+                           taxlevel = "L6_Multi", 
+                           save.path = "./Results/Compositional",
+                           color.grouping = c("#219ebc", "#023047","#ffb703","#d62828" ),
+                           comparison.list = comp_list)
+```
+
+Here an example of the outputs from the uncorrected P-values PDF file:<br>
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/aca63e2d-91a5-4d93-90e1-53e433cbc51f)
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/00267d95-921e-429a-ab00-22ed8d1d7d11)
+<br>And in the FDR corrected ones only _Parabacteroides_ results significant, for the Beta-vs-Delta comparison:
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/a23f6d27-b15c-45ea-963c-878440b2f51c)
+
+<br>
+If no comparison list is supplied to the function (or if set to NULL), multiple comparisons are performed among all possible pairwise combinations of the group factor.
+
+```R
+compute_wilcoxon_and_plot( data = genera,
+                           group = env$MultiGroup,
+                           p.adjust.method = "fdr",
+                           taxlevel = "L6_NoCompList", 
+                           save.path = "./Results/Compositional",
+                           color.grouping = c("#219ebc", "#023047","#ffb703","#d62828" ) )
+```
+As you can see from the plot below, the comparison between Gamma and Delta has been computed as well:
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/c8fa2283-1eeb-4646-8597-1b8832d91b9e)
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/7a738d56-1433-4c85-92cf-be069db5e74f)
+
+<br>
+<br>
+Remember that the Wilcoxon tests conducted by default are not paired, thus if you're working with matched pairs or before/after samples, or repeated measures consider setting the paired argument to TRUE after consulting the function's help section. <br>
+
+```R
+?compute_wilcoxon_and_plot
+```
 
 ***
 ### Conduct beta diversity analyses with PCoA plots <br>
