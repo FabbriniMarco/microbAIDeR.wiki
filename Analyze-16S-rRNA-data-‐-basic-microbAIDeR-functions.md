@@ -44,7 +44,7 @@ str(alpha)
 ```
 
 The primary function in this package is _compute_wilcoxon_and_plot()_.  
-This function requires a data table with samples in columns and features in rows (in this case, different alpha diversity metrics). Samples must be grouped in a factor to conduct comparative analyses of each feature's distribution between groups (two or more). For each feature, the script computes pairwise Wilcoxon tests comparing the distribution among groups, generating boxplots using ggplot. The computed p-values are adjusted for multiple comparisons using the method of choice (False Discovery Rate by default), and a corrected version of the p-values and boxplots is returned. 
+This function requires a data table with samples in columns and features in rows (in this case, different alpha diversity metrics). Samples must be grouped in a factor to conduct comparative analyses of each feature's distribution between groups (two or more). For each feature, the script computes pairwise Wilcoxon tests comparing the distribution among groups, generating boxplots using ggplot. The computed _p-values_ are adjusted for multiple comparisons using the method of choice (False Discovery Rate by default), and a corrected version of the _p-values_ and boxplots is returned. 
 Let's examine an example:
 
 ```R
@@ -80,7 +80,7 @@ The command above will generate an output folder containing two PDF files and an
 |   `-- alpha_wilcoxon_pairwise.xlsx
 ```
 
-The PDF files contain the boxplots, plotted by default in a 4x4 layout on each page. One PDF displays the significance with uncorrected p-values, while the other presents the corrected p-values using False Discovery Rate (FDR). The conversion of p-values into symbols is performed by the _sicFunction()_ function from this package, as follows:
+The PDF files contain the boxplots, plotted by default in a 4x4 layout on each page. One PDF displays the significance with uncorrected _p-values_, while the other presents the corrected _p-values_ using False Discovery Rate (FDR). The conversion of _p-values_ into symbols is performed by the _sicFunction()_ function from this package, as follows:
 
 | Symbol | Values |
 | --- | --- |
@@ -178,9 +178,31 @@ compute_wilcoxon_and_plot( data = genera,
 <br>
 <br>
 
+### Two-group associations with Volcano plots
+
+In the case of a two-group study, the _compute_wilcoxon_and_plot()_ function would generate many tiny 2-boxplot graphs, which might be cumbersome, especially if there are several significant differences. To address this issue, since microbAIDeR 0.2.0, we introduced the function _compute_volcano_plots()_. This function accepts the same input data as the _compute_wilcoxon_and_plot()_ function but produces a single volcano plot, illustrating the Log-Fold change (with natural logarithm) of each taxon between the two groups. <br>
+Let's look at an example:
+
+
+```R
+compute_volcano_plots(data = genera,
+                      group = env$Group,
+                      taxlevel = "L6", 
+                      save.path = "./Results/Compositional")
+```
+The function produces two output files:<br>
+
+* A PDF file containing two volcano plots. The left plot shows uncorrected Wilcoxon _p-values_, while the right one displays _p-values_ adjusted for multiple comparisons using FDR (False Discovery Rate) by default.
+* An Excel file containing tables for all taxa, including uncorrected and corrected _p-values_ for the two-group comparison, as well as the average and Standard Error of the Mean (SEM) relative abundance in each group. This output mirrors the one produced by the _compute_wilcoxon_and_plot()_ function when a two-group factor is supplied.<br>
+
+Here the graphical output of the function above:
+
+![image](https://github.com/FabbriniMarco/microbAIDeR/assets/83694005/4b0a11f3-4b50-4a1d-9c81-dc53812ff01b)
+
+<br>
 
 ***
-### Conduct beta diversity analyses with PCoA plots
+### Conduct beta diversity analyses with PCoA plots <br>
 In this section, we will utilize the second main function of **microbAIDeR**: _compute_beta_diversity()_
 This function requires as input the distance matrix of beta diversity, which can be computed either by QIIME2 or by the user. The input can be provided directly by specifying the path to the _beta_diversity_ folder produced by the **qiime2_multipipeline** script (to be released soon - stay tuned!) with the _beta.folder.path_ argument or providing single distance matrix files with the _manual.beta.path_ argument.
 Alternatively, you can adapt your output to match the required format for the automated _beta.folder.path_ by organizing the beta diversity distance matrix exactly according to the specified hierarchy and file names, as such:
@@ -337,7 +359,7 @@ graphics.off()
 ```
 
 <br>
-As you can see, the output of the function, regardless of the parameter data being continuous or binary, is a list. The list contains up to 3 coupled tables of coefficients and _p-values_. If you see less items within your list it means that probably no correlation passed the filtering step. 
+As you can see, the output of the function, regardless of the parameter data being continuous or binary, is a list. The list contains up to 3 coupled tables of coefficients and p-values. If you see less items within your list it means that probably no correlation passed the filtering step. 
 <br>
 
 ```
