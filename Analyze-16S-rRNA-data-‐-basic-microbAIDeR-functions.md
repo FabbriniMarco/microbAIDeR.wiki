@@ -101,7 +101,7 @@ The Excel file "alpha_wilcoxon_pairwise.xlsx" comprises a primary sheet detailin
 Additional parameters can be passed to the function, so I recommend consulting the _help_ documentation to explore its full potential. For instance, since the function utilizes ggplot2, you can adjust plot margins, text size, and other custom parameters by passing arguments to the function. For example:
 
 ```R
-compute_wilcoxon_and_plot( data = alpha, 
+compute_wilcoxon_and_plot( data = as.data.frame( t(alpha) ), 
                            group = env$Group, 
                            p.adjust.method = "bonferroni", 
                            taxlevel = "alpha_custom", save.path = "./Results/alpha_diversity",
