@@ -4,27 +4,27 @@ This is a list of all the functions part of this R-package as of v0.2.1:<br>
 | --- | --- |
 | _microbAIDeR_install_dependancies_ | Install the dependancies required by microbAIDeR R-package |
 | _check_and_load_package_ | Utilized by the microbAIDeR function to confirm the presence of the package at each function startup |
-| _tokenize_ | Convert a factor into an indexed positional vector based on the vector's level |
-| _one_hot_encode_ | Convert a factor in a one-hot-encoded **data.frame** object |
-| _amp_up_models_ | Control multi-threading for several ML functions (e.g. _caret_ package) |
-| _tidify_ | Quickly convert a tabular **data.frame** object in tidy **data.frame** |
-| _sigFunction_ | Convert a **numeric** P-value into symbolic pinpoint |
+| [_tokenize_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#1-tokenize) | Convert a factor into an indexed positional vector based on the vector's level |
+| [_one_hot_encode_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#2-one_hot_encode) | Convert a factor in a one-hot-encoded **data.frame** object |
+| [_amp_up_models_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#2-amp_up_models) | Control multi-threading for several ML functions (e.g. _caret_ package) |
+| [_tidify_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#4-tidify) | Quickly convert a tabular **data.frame** object in tidy **data.frame** |
+| [_sigFunction_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#5-sigfunction) | Convert a **numeric** P-value into symbolic pinpoint |
 | _addSheet_ | Add an excel sheet to a previously created excel workbook - with [openxlsx ](https://github.com/ycphs/openxlsx)|
-| _process_pairwise_wilcoxon_ | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
-| _compute_wilcoxon_and_plot_ | Quickly perform pairwise Wilcoxon test between groups starting from a data.frame object and produce boxplots |
-| _compute_beta_diversity_ | Quickly compute MDS analyses starting from beta diversity matrices output of the QIIME2 pipeline |
-| _firstup_ | Set the first letter of a string to MAIUSC |
-| _normalize_ | Normalize a vector of value setting the highest to 1 and the other proportionally |
-| _inc_ | Increment a variable by a chosen amount |
-| _align_legend_ | Center legend title to legend items in a ggplot2 plot |
-| _is.nan.data.frame_ | Extend the is.nan() function to data.frame objects |
-| _distr.stats_ | Quickly have a look at the distribution of your data |
-| _sem_ | Compute standard error of the mean |
-| _se.median_ | Compute the standard error of the median |
-| _flattenCorrMatrix_ | Transforms a squared correlation matrix with a squared _p-values_ matrix in a single **data.frame** object |
-| _correlation_custom_ | Make correlation easier for continuous-vs-continuous distribution and continuous-vs-binary ones |
-| _scaling.manual_ | Scale a vector of data to fit an interval of values |
-| _compute_volcano_plots_ | For a two-group study, an alternative to _compute_wilcoxon_and_plot()_ that conducts the same Wilcoxon testing but with a more concise plotting approach (a single volcano plot instead of individual boxplots for each feature) |
+| [_process_pairwise_wilcoxon_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#6-process_pairwise_wilcoxon) | Extract pairwise comparisons and P-values from the output of _pairwise.wilcox.test()_ function |
+| [_compute_wilcoxon_and_plot_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#7-compute_wilcoxon_and_plot) | Quickly perform pairwise Wilcoxon test between groups starting from a data.frame object and produce boxplots |
+| [_compute_beta_diversity_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#8-compute_beta_diversity) | Quickly compute MDS analyses starting from beta diversity matrices output of the QIIME2 pipeline |
+| [_firstup_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#9-firstup) | Set the first letter of a string to MAIUSC |
+| [_normalize_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#10-normalize) | Normalize a vector of value setting the highest to 1 and the other proportionally |
+| [_inc_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#11-inc) | Increment a variable by a chosen amount |
+| [_align_legend_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#12-align_legend) | Center legend title to legend items in a ggplot2 plot |
+| [_is.nan.data.frame_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#13-isnandataframe) | Extend the is.nan() function to data.frame objects |
+| [_distr.stats_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#14-distrstats) | Quickly have a look at the distribution of your data |
+| [_sem_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#15-sem) | Compute standard error of the mean |
+| [_se.median_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#16-semedian) | Compute the standard error of the median |
+| [_flattenCorrMatrix_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#17-flattencorrmatrix) | Transforms a squared correlation matrix with a squared _p-values_ matrix in a single **data.frame** object |
+| [_correlation_custom_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#18-correlation_custom) | Make correlation easier for continuous-vs-continuous distribution and continuous-vs-binary ones |
+| [_scaling.manual_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#19-scalingmanual) | Scale a vector of data to fit an interval of values |
+| [_compute_volcano_plots_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#20-compute_volcano_plots) | For a two-group study, an alternative to _compute_wilcoxon_and_plot()_ that conducts the same Wilcoxon testing but with a more concise plotting approach (a single volcano plot instead of individual boxplots for each feature) |
 
 <br>
 
