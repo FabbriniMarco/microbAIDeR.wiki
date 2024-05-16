@@ -1,4 +1,4 @@
-This is a list of all the functions part of this R-package as of v0.1.1:<br>
+This is a list of all the functions part of this R-package as of v0.2.1:<br>
 
 | Function | Description |
 | --- | --- |
@@ -24,7 +24,7 @@ This is a list of all the functions part of this R-package as of v0.1.1:<br>
 | _flattenCorrMatrix_ | Transforms a squared correlation matrix with a squared _p-values_ matrix in a single **data.frame** object |
 | _correlation_custom_ | Make correlation easier for continuous-vs-continuous distribution and continuous-vs-binary ones |
 | _scaling.manual_ | Scale a vector of data to fit an interval of values |
-| _compute_volcano_plots | For a two-group study, an alternative to _compute_wilcoxon_and_plot()_ that conducts the same Wilcoxon testing but with a more concise plotting approach (a single volcano plot instead of individual boxplots for each feature) |
+| _compute_volcano_plots_ | For a two-group study, an alternative to _compute_wilcoxon_and_plot()_ that conducts the same Wilcoxon testing but with a more concise plotting approach (a single volcano plot instead of individual boxplots for each feature) |
 
 <br>
 
