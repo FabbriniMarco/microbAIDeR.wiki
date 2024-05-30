@@ -16,6 +16,7 @@ This is a list of all the functions part of this R-package as of v0.2.1:<br>
 | [_firstup_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#9-firstup) | Set the first letter of a string to MAIUSC |
 | [_normalize_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#10-normalize) | Normalize a vector of value setting the highest to 1 and the other proportionally |
 | [_inc_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#11-inc) | Increment a variable by a chosen amount |
+| _mkdir_| Create a folder if it doesn't already exists |
 | [_align_legend_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#12-align_legend) | Center legend title to legend items in a ggplot2 plot |
 | [_is.nan.data.frame_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#13-isnandataframe) | Extend the is.nan() function to data.frame objects |
 | [_distr.stats_](https://github.com/FabbriniMarco/microbAIDeR/wiki/List-of-functions-from-this-R%E2%80%90package#14-distrstats) | Quickly have a look at the distribution of your data |
