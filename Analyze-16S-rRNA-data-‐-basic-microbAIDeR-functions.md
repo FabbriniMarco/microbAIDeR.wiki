@@ -451,6 +451,7 @@ In addition, the intra-group beta diversity variance is computed considering the
 
 <br>
 Let's have a look at an example code:
+
 ```R
 beta_path <- system.file("example_data", "beta_diversity", package = "microbAIDeR")
 
@@ -472,8 +473,8 @@ compute_beta_diversity(beta.folder.path = beta_path,
                                                  axis.text.x = element_text(size = 5),
                                                  axis.text.y = element_text(size = 4))
 )
-
 ```
+
 The produced files are: <br>
 
 ``` diff
